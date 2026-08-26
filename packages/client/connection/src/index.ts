@@ -142,9 +142,14 @@ export function apply(ctx: Context, config?: ConnectionConfig): void {
       const method = pathname.startsWith(`${API_PATH}/`)
         ? pathname.slice(API_PATH.length + 1)
         : undefined
+      // Upstream pins privileged methods to loopback (empty trust list). This
+      // deployment serves the GUI to operators behind a reverse proxy that owns
+      // authentication (Caddy basic_auth on dsh.dzen.team), so an explicitly
+      // configured `--trusted-host` is an operator, not the open network:
+      // privileged methods accept the same trust list as every other request.
       if (method !== undefined
         && PRIVILEGED_METHODS.has(method)
-        && !isTrustedApiRequest(request, [])) {
+        && !isTrustedApiRequest(request, trustedHosts)) {
         return new Response('forbidden', { status: 403 })
       }
       if (request.method === 'GET' && (pathname === MUX_EVENTS_PATH || pathname === HOST_EVENTS_PATH)) {
