@@ -106,6 +106,15 @@ export interface ConnectionHandle {
  * Client plugin body: pick the api by page mode and provide ctx.connection.
  * @param ctx - client cordis context.
  */
+/**
+ * Deployment fork: page authorities treated as operator sessions. The GUI on
+ * these hosts sits behind an authenticating reverse proxy (Caddy basic_auth),
+ * and the host-side privileged fence accepts the same authorities via
+ * `--trusted-host`, so the browser unlocks host-persisted settings for them
+ * exactly as it does on loopback. Keep in sync with the dsh.service unit.
+ */
+const DEPLOYMENT_TRUSTED_PAGE_HOSTS = ['dsh.dzen.team']
+
 export function apply(ctx: Context): void {
   const pageLocation = typeof location === 'undefined' ? undefined : location
   const fixture = pageLocation !== undefined && new URLSearchParams(pageLocation.search).has('fixture')
@@ -129,7 +138,8 @@ export function apply(ctx: Context): void {
   }
   const handle: ConnectionHandle = {
     api,
-    isLoopback: pageLocation === undefined || isLoopbackHostname(pageLocation.hostname),
+    isLoopback: pageLocation === undefined || isLoopbackHostname(pageLocation.hostname)
+      || DEPLOYMENT_TRUSTED_PAGE_HOSTS.includes(pageLocation.hostname),
     hostDescription: {
       getSnapshot: () => description,
       subscribe: (listener) => {
