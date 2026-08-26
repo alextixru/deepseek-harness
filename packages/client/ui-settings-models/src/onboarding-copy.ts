@@ -22,4 +22,9 @@ export const WELCOME_NOTICE_COPY = {
     body: "DeepSeek Harness 0.1 remains in testing for Harness developers. Many areas need further improvement, and we welcome feedback from the developer community. DeepSeek Harness's core plugins and foundational APIs will continue to evolve rapidly over the coming months.\n\nWe look forward to exploring the limits of intelligence with developers around the world, building on open-source, open, reusable, and composable infrastructure. We welcome Harness developers everywhere to join the DSH plugin ecosystem.",
     continueLabel: 'Continue',
   },
+  ru: {
+    title: 'Уведомление о тестировании',
+    body: 'DeepSeek Harness 0.1 остается на стадии тестирования для разработчиков харнесса. Многое еще нуждается в доработке, и мы будем рады обратной связи от сообщества разработчиков. Базовые плагины и основные API DeepSeek Harness продолжат быстро меняться в ближайшие месяцы.\n\nМы рассчитываем исследовать пределы интеллекта вместе с разработчиками со всего мира — на открытой, переиспользуемой и композируемой опенсорс-инфраструктуре. Приглашаем разработчиков харнессов присоединяться к экосистеме плагинов DSH.',
+    continueLabel: 'Продолжить',
+  },
 } as const

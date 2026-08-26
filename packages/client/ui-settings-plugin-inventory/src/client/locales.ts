@@ -46,3 +46,25 @@ export const en = {
   failed: 'Mount failed',
   unloading: 'Unloading',
 } satisfies Record<PluginInventoryLocaleKey, string>
+
+/** Russian dictionary, checked complete against the zh key set. */
+export const ru = {
+  tab: 'Список плагинов',
+  loading: 'Загрузка плагинов…',
+  error: 'Плагины временно недоступны.',
+  retry: 'Повторить',
+  search: 'Поиск плагинов',
+  catalog: 'Список плагинов',
+  empty: 'Плагинов нет.',
+  emptySearch: 'Нет совпадений.',
+  enabledTag: 'Включен',
+  disabledTag: 'Отключен',
+  configuration: 'Конфигурация',
+  cordis: 'Статус Cordis',
+  unobserved: 'Не смонтирован',
+  pending: 'Ожидание зависимостей',
+  loadingPhase: 'Загрузка',
+  active: 'Смонтирован',
+  failed: 'Ошибка монтирования',
+  unloading: 'Выгрузка',
+} satisfies Record<PluginInventoryLocaleKey, string>

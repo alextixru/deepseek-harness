@@ -52,3 +52,24 @@ export const en = {
   'blocked.composer': 'This model is unavailable — select one to continue',
   'empty.efforts': 'This model provides no reasoning effort levels.',
 } satisfies Record<ModelKey, string>
+
+/** Russian dictionary, checked complete against the zh key set. */
+export const ru = {
+  'command.description': 'Выбрать модель для этой сессии',
+  'option.loadError': 'Не удалось загрузить каталог: {message}',
+  'trigger.fallback': 'Выбрать модель',
+  'trigger.selectAria': 'Выбрать модель',
+  'trigger.aria': 'Выбор модели, сейчас {model}',
+  'trigger.ariaEffort': 'Выбор модели, сейчас {model}, уровень рассуждений {effort}',
+  'menu.aria': 'Модель и уровень рассуждений',
+  'menu.model': 'Модель',
+  'menu.effort': 'Уровень',
+  'effort.providerDefault': 'По умолчанию',
+  'status.loading': 'Обновление списка моделей…',
+  'error.action': 'Ошибка операции с моделью: {message}',
+  'action.reload': 'Обновить',
+  'warning.groupLoad': 'Не удалось загрузить {name}: {message}',
+  'empty.models': 'Нет доступных моделей.',
+  'blocked.composer': 'Модель недоступна — выберите другую, чтобы продолжить',
+  'empty.efforts': 'У этой модели нет уровней рассуждений.',
+} satisfies Record<ModelKey, string>

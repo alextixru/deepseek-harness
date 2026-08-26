@@ -79,5 +79,43 @@ export const en: Record<SubagentKey, string> = {
   'readonly.body': 'The parent session is offline; reopen it to continue sending messages.',
 }
 
+/** Russian dictionary, checked complete against the zh key set. */
+export const ru = {
+  'diagnostic.corrupt': 'Поврежденная запись сессии',
+  'diagnostic.unsupported': 'Неподдерживаемая версия записи сабагента',
+  'diagnostic.unavailable': 'Запись сессии временно недоступна',
+  'duration.seconds': '{seconds} с',
+  'duration.minutes': '{minutes} мин {seconds} с',
+  'duration.hours': '{hours} ч {minutes} мин {seconds} с',
+  'duration.days': '{days} дн.',
+  'duration.daysHours': '{days} дн. {hours} ч',
+  'duration.months': '~{months} мес.',
+  'duration.monthsDays': '~{months} мес. {days} дн.',
+  'duration.years': '~{years} г.',
+  'duration.yearsMonths': '~{years} г. {months} мес.',
+  'duration.exactDays': '{days} дн. {hours} ч {minutes} мин {seconds} с',
+  'duration.exactTitle': 'Всего в работе: {duration}',
+  'loading.label': 'Загрузка сабагентов…',
+  'loading.aria': 'Загрузка сабагентов',
+  'load.error': 'Не удалось загрузить сабагентов',
+  'retry': 'Повторить',
+  'mode.oneShot': 'одноразовый',
+  'mode.continuable': 'с продолжением',
+  'activity.running': 'выполняется',
+  'activity.inactive': 'не выполняется',
+  'branch.collapse': 'Свернуть дочерних сабагентов {label}',
+  'branch.expand': 'Развернуть дочерних сабагентов {label}',
+  'count.total.one': '{count} сабагент',
+  'count.total.other': '{count} сабагентов',
+  'count.running.one': '{count} сабагент выполняется',
+  'count.running.other': '{count} сабагентов выполняется',
+  'switcher.aria': 'Переключиться на сабагента: {title}',
+  'tree.aria': 'Сессии сабагентов',
+  'readonly.oneShot.title': 'Запись одноразового сабагента',
+  'readonly.title': 'Этот сабагент пока только для чтения',
+  'readonly.oneShot.body': 'Одноразовые задачи не принимают дополнительных сообщений — здесь можно посмотреть полную запись выполнения.',
+  'readonly.body': 'Родительская сессия офлайн — откройте ее заново, чтобы продолжить отправку сообщений.',
+} satisfies Record<SubagentKey, string>
+
 /** Key domain of the `subagent` namespace (zh is the source of truth). */
 export type SubagentKey = keyof typeof zh
